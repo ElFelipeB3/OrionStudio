@@ -10,7 +10,7 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.orionstudio.fun/">
     
-    <!-- FAVICON Y CONFIGURACIÓN DE BUSCADOR (Apuntando a tu-logo.png) -->
+    <!-- FAVICON Y CONFIGURACIÓN DE BUSCADOR -->
     <link rel="icon" type="image/png" sizes="32x32" href="tu-logo.png">
     <link rel="icon" type="image/png" sizes="192x192" href="tu-logo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="tu-logo.png">
@@ -23,7 +23,7 @@
     <meta property="og:description" content="Diseño web profesional, landing pages e identidad de marca para emprendedores y empresas.">
     <meta property="og:image" content="https://www.orionstudio.fun/tu-logo.png">
 
-    <!-- SCHEMA JSON-LD (Indica a Google tu logo oficial) -->
+    <!-- SCHEMA JSON-LD -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -37,7 +37,7 @@
     }
     </script>
 
-    <!-- TIPOGRAFÍAS LIMPIAS Y PROFESIONALES -->
+    <!-- TIPOGRAFÍAS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -135,7 +135,7 @@
             pointer-events: none;
         }
 
-        /* HEADER FLOTANTE ORGANIZADO */
+        /* HEADER FLOTANTE */
         .header-wrapper {
             position: fixed;
             top: 16px;
@@ -598,80 +598,126 @@
             border-color: transparent;
         }
 
-        /* PORTAFOLIO MEJORADO (DISEÑO DINÁMICO) */
+        /* PORTAFOLIO REDISEÑADO CON PREVIEW AUTOMÁTICA */
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
+            gap: 28px;
         }
 
         .portfolio-card {
-            background: linear-gradient(145deg, rgba(18, 14, 26, 0.8), rgba(10, 8, 16, 0.9));
+            background: linear-gradient(145deg, rgba(16, 12, 22, 0.85), rgba(8, 6, 12, 0.95));
             border: 1px solid var(--glass-border);
             border-radius: 20px;
             overflow: hidden;
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
             position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
         }
 
         .portfolio-card:hover {
             transform: translateY(-8px);
             border-color: var(--gold-main);
-            box-shadow: 0 15px 35px rgba(245, 197, 66, 0.15);
+            box-shadow: 0 16px 40px rgba(245, 197, 66, 0.2);
         }
 
-        .portfolio-img-box {
+        .portfolio-browser-bar {
+            background: rgba(12, 9, 18, 0.95);
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .browser-dot.red { background: #ff5f56; }
+        .browser-dot.yellow { background: #ffbd2e; }
+        .browser-dot.green { background: #27c93f; }
+
+        .browser-url-pill {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            font-family: monospace;
+            max-width: 170px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .live-badge {
+            font-size: 0.65rem;
+            color: #27c93f;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .live-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #27c93f;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #27c93f;
+        }
+
+        .portfolio-preview-box {
             width: 100%;
             height: 220px;
-            overflow: hidden;
-            background: #000;
             position: relative;
+            background: #0d0b12;
+            overflow: hidden;
         }
 
-        .portfolio-img-box::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 50%;
-            background: linear-gradient(to top, rgba(10, 8, 16, 0.9), transparent);
-            pointer-events: none;
-        }
-
-        .portfolio-img-box img {
+        .portfolio-preview-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.9;
-            transition: 0.5s ease;
+            object-position: top;
+            transition: transform 0.6s ease, filter 0.3s ease;
+            filter: brightness(0.9);
         }
 
-        .portfolio-card:hover .portfolio-img-box img {
-            transform: scale(1.08);
-            opacity: 1;
+        .portfolio-card:hover .portfolio-preview-box img {
+            transform: scale(1.05);
+            filter: brightness(1);
         }
 
         .portfolio-content {
-            padding: 22px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
         .portfolio-tag {
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             color: var(--gold-main);
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.2px;
-            margin-bottom: 6px;
             display: block;
-        }
-
-        .portfolio-title {
-            font-family: var(--font-title);
-            font-size: 1.35rem;
-            color: #fff;
-            margin-bottom: 16px;
         }
 
         .btn-portfolio-view {
@@ -746,15 +792,17 @@
             background: rgba(255,255,255,0.08);
             border: 1px solid var(--glass-border);
             color: #fff;
-            padding: 5px 10px;
+            padding: 5px 12px;
             border-radius: 15px;
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .device-btn.active {
             border-color: var(--gold-main);
             color: var(--gold-main);
+            background: rgba(245, 197, 66, 0.12);
         }
 
         .btn-external-link {
@@ -772,25 +820,80 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 10px;
+            padding: 20px;
             background: #030204;
+            overflow: auto;
+        }
+
+        .portfolio-frame-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .portfolio-iframe {
             width: 100%;
             height: 100%;
             border: 1px solid var(--glass-border);
-            border-radius: 10px;
+            border-radius: 12px;
             background: #fff;
-            transition: width 0.3s ease;
         }
 
-        .portfolio-iframe.mobile-view {
-            width: 360px;
-            height: 640px;
-            max-height: 88vh;
-            border-radius: 24px;
-            border: 4px solid #222;
+        /* MOCKUP IPHONE REALISTA */
+        .portfolio-frame-wrapper.iphone-view {
+            width: 375px;
+            height: 740px;
+            max-height: 90vh;
+            background: #151517;
+            border-radius: 54px;
+            padding: 12px;
+            border: 4px solid #38383c;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 0 2px #1f1f23;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Dynamic Island (Isla dinámica) */
+        .portfolio-frame-wrapper.iphone-view::before {
+            content: '';
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 24px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 20;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
+
+        /* Barra de inicio inferior */
+        .portfolio-frame-wrapper.iphone-view::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .portfolio-frame-wrapper.iphone-view .portfolio-iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 42px;
+            border: none;
         }
 
         /* REDES SOCIALES */
@@ -923,6 +1026,15 @@
             .section-title h2 { font-size: 1.6rem; }
             .price-card { padding: 28px 18px; }
             .plan-cost { font-size: 1.8rem; }
+            
+            .portfolio-frame-wrapper.iphone-view {
+                width: 320px;
+                height: 620px;
+                border-radius: 44px;
+            }
+            .portfolio-frame-wrapper.iphone-view .portfolio-iframe {
+                border-radius: 34px;
+            }
         }
     </style>
 </head>
@@ -1225,51 +1337,87 @@
         </div>
     </section>
 
-    <!-- PORTAFOLIO INTERACTIVO MEJORADO -->
+    <!-- PORTAFOLIO REDISEÑADO CON PREVIEW AUTOMÁTICA -->
     <section id="portafolio">
         <div class="section-title">
             <h2>Proyectos <span class="gold-glow-text">Recientes</span></h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 6px;">Previsualización en tiempo real de sitios activos</p>
         </div>
 
         <div class="portfolio-grid">
+            
+            <!-- PROYECTO 1 -->
             <div class="portfolio-card">
-                <div class="portfolio-img-box">
-                    <img src="urban.png" alt="UrbanBuildersMC" onerror="this.src='fondo-pagina.png'">
+                <div class="portfolio-browser-bar">
+                    <div class="browser-dots">
+                        <span class="browser-dot red"></span>
+                        <span class="browser-dot yellow"></span>
+                        <span class="browser-dot green"></span>
+                    </div>
+                    <span class="browser-url-pill">urbanbuilder.net</span>
+                    <span class="live-badge">En vivo</span>
+                </div>
+                <div class="portfolio-preview-box">
+                    <img src="https://api.microlink.io/?url=https%3A%2F%2Furbanbuilder.net&screenshot=true&meta=false&embed=screenshot.url" 
+                         alt="Previsualización de urbanbuilder.net" 
+                         loading="lazy">
                 </div>
                 <div class="portfolio-content">
                     <span class="portfolio-tag">Desarrollo Web & Gaming</span>
-                    <h3 class="portfolio-title">UrbanBuildersMC</h3>
-                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://urbanbuilder.net', 'UrbanBuildersMC')">
+                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://urbanbuilder.net', 'Desarrollo Web & Gaming')">
                         Ver Proyecto 👁️
                     </button>
                 </div>
             </div>
 
+            <!-- PROYECTO 2 -->
             <div class="portfolio-card">
-                <div class="portfolio-img-box">
-                    <img src="elfelipe.png" alt="ElFelipeB3 Portfolio">
+                <div class="portfolio-browser-bar">
+                    <div class="browser-dots">
+                        <span class="browser-dot red"></span>
+                        <span class="browser-dot yellow"></span>
+                        <span class="browser-dot green"></span>
+                    </div>
+                    <span class="browser-url-pill">elfelipeb3.orionstudio.fun</span>
+                    <span class="live-badge">En vivo</span>
+                </div>
+                <div class="portfolio-preview-box">
+                    <img src="https://api.microlink.io/?url=https%3A%2F%2Felfelipeb3.orionstudio.fun&screenshot=true&meta=false&embed=screenshot.url" 
+                         alt="Previsualización de elfelipeb3.orionstudio.fun" 
+                         loading="lazy">
                 </div>
                 <div class="portfolio-content">
                     <span class="portfolio-tag">Portafolio Profesional</span>
-                    <h3 class="portfolio-title">ElFelipeB3</h3>
-                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://elfelipeb3.orionstudio.fun', 'ElFelipeB3 Portfolio')">
+                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://elfelipeb3.orionstudio.fun', 'Portafolio Profesional')">
                         Ver Proyecto 👁️
                     </button>
                 </div>
             </div>
 
+            <!-- PROYECTO 3 -->
             <div class="portfolio-card">
-                <div class="portfolio-img-box">
-                    <img src="kev.png" alt="Studio de Minecraft" onerror="this.src='fondo-pagina.png'">
+                <div class="portfolio-browser-bar">
+                    <div class="browser-dots">
+                        <span class="browser-dot red"></span>
+                        <span class="browser-dot yellow"></span>
+                        <span class="browser-dot green"></span>
+                    </div>
+                    <span class="browser-url-pill">studioskproject.art</span>
+                    <span class="live-badge">En vivo</span>
+                </div>
+                <div class="portfolio-preview-box">
+                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fwww.studioskproject.art%2F&screenshot=true&meta=false&embed=screenshot.url" 
+                         alt="Previsualización de studioskproject.art" 
+                         loading="lazy">
                 </div>
                 <div class="portfolio-content">
                     <span class="portfolio-tag">Plataforma Web / Gaming</span>
-                    <h3 class="portfolio-title">Studio de Minecraft</h3>
-                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://www.studioskproject.art/', 'Studio de Minecraft')">
+                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://www.studioskproject.art/', 'Plataforma Web / Gaming')">
                         Ver Proyecto 👁️
                     </button>
                 </div>
             </div>
+
         </div>
     </section>
 
@@ -1310,7 +1458,7 @@
         </div>
     </div>
 
-    <!-- MODAL PORTAFOLIO INTERACTIVO -->
+    <!-- MODAL PORTAFOLIO INTERACTIVO (CON MOCKUP IPHONE) -->
     <div id="portfolio-modal" class="portfolio-modal-overlay">
         <div class="portfolio-modal-bar">
             <div id="portfolio-modal-title" class="portfolio-modal-title">Vista del Proyecto</div>
@@ -1322,7 +1470,9 @@
             <button class="modal-close" style="position:relative; top:0; right:0;" onclick="closePortfolioModal()">&times;</button>
         </div>
         <div class="portfolio-iframe-container">
-            <iframe id="portfolio-iframe" class="portfolio-iframe" src="" loading="lazy"></iframe>
+            <div id="portfolio-frame-wrapper" class="portfolio-frame-wrapper">
+                <iframe id="portfolio-iframe" class="portfolio-iframe" src="" loading="lazy"></iframe>
+            </div>
         </div>
     </div>
 
@@ -1364,12 +1514,18 @@
         // MODAL PORTAFOLIO INTERACTIVO
         let isPortfolioActive = false;
 
-        function openPortfolioModal(url, title) {
-            document.getElementById('portfolio-modal-title').innerText = title;
+        function openPortfolioModal(url, categoryTag) {
+            document.getElementById('portfolio-modal-title').innerText = categoryTag;
             document.getElementById('btn-external-link').href = url;
             
             const iframe = document.getElementById('portfolio-iframe');
             iframe.src = url;
+
+            // Reiniciar a vista de PC al abrir
+            const wrapper = document.getElementById('portfolio-frame-wrapper');
+            wrapper.classList.remove('iphone-view');
+            document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.device-btn:first-child').classList.add('active');
 
             document.getElementById('portfolio-modal').classList.add('active');
             isPortfolioActive = true;
@@ -1383,13 +1539,13 @@
         }
 
         function setDeviceView(mode, evt) {
-            const iframe = document.getElementById('portfolio-iframe');
+            const wrapper = document.getElementById('portfolio-frame-wrapper');
             document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
 
             if (mode === 'mobile') {
-                iframe.classList.add('mobile-view');
+                wrapper.classList.add('iphone-view');
             } else {
-                iframe.classList.remove('mobile-view');
+                wrapper.classList.remove('iphone-view');
             }
             evt.target.classList.add('active');
         }
