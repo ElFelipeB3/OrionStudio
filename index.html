@@ -601,6 +601,8 @@
         /* PORTAFOLIO REDISEÑADO CON PREVIEW AUTOMÁTICA */
         .portfolio-grid {
             display: grid;
+            opacity: 0;
+            transition: opacity .18s ease;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 28px;
         }
@@ -1362,24 +1364,7 @@
             <h2>Proyectos <span class="gold-glow-text">Recientes</span></h2>
             <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 6px;">Una selección de proyectos creados por OrionStudio</p>
         </div>
-        <div class="portfolio-grid" id="portfolio-grid" aria-live="polite">
-            <article class="portfolio-card">
-                <div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">urbanbuilder.net</span><span class="live-badge">En vivo</span></div>
-                <div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>
-                <div class="portfolio-content"><span class="portfolio-tag">Desarrollo Web & Gaming</span><button class="btn-portfolio-view" onclick="openPortfolioModal('https://urbanbuilder.net', 'Urban Builders')">Ver Proyecto 👁️</button></div>
-            </article>
-            <article class="portfolio-card">
-                <div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">elfelipeb3.orionstudio.fun</span><span class="live-badge">En vivo</span></div>
-                <div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>
-                <div class="portfolio-content"><span class="portfolio-tag">Portafolio Profesional</span><button class="btn-portfolio-view" onclick="openPortfolioModal('https://elfelipeb3.orionstudio.fun', 'Portafolio Profesional')">Ver Proyecto 👁️</button></div>
-            </article>
-            <article class="portfolio-card">
-                <div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">studioskproject.art</span><span class="live-badge">En vivo</span></div>
-                <div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>
-                <div class="portfolio-content"><span class="portfolio-tag">Plataforma Web / Gaming</span><button class="btn-portfolio-view" onclick="openPortfolioModal('https://www.studioskproject.art/', 'Studio SK Project')">Ver Proyecto 👁️</button></div>
-            </article>
-        </div>
-    </section>
+        <div class="portfolio-grid" id="portfolio-grid" aria-live="polite" aria-busy="true"></div>  </section>
 
     <!-- REDES SOCIALES -->
     <section id="redes">
@@ -1455,7 +1440,7 @@
         }
 
 
-        // Proyectos: miniaturas almacenadas en Supabase Storage, sin capturas en cada visita.
+        // El portafolio solo muestra datos publicados desde el panel; nunca usa tarjetas HTML de respaldo.
         function escapePortfolio(value) {
             return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         }
@@ -1463,9 +1448,9 @@
             const grid = document.getElementById('portfolio-grid');
             try {
                 const response = await fetch('/api/projects', { headers: { 'Accept': 'application/json' } });
-                if (!response.ok) return; // La web conserva los proyectos de respaldo si Supabase aún no está configurado.
+                if (!response.ok) throw new Error('No se pudo consultar el portafolio publicado.');
                 const data = await response.json();
-                if (!Array.isArray(data.projects)) return;
+                if (!Array.isArray(data.projects)) throw new Error('Respuesta de portafolio no válida.');
                 grid.innerHTML = data.projects.map(project => {
                     const name = escapePortfolio(project.name);
                     const url = escapePortfolio(project.url);
@@ -1473,15 +1458,20 @@
                     const safeUrl = ['http:', 'https:'].includes(parsedUrl.protocol) ? parsedUrl.toString() : '#';
                     const tag = escapePortfolio(project.project_tags?.name || (Array.isArray(project.project_tags) ? project.project_tags[0]?.name : '') || '');
                     const image = project.thumbnail_url
-                        ? '<img src="' + escapePortfolio(project.thumbnail_url) + '" alt="Vista previa de ' + name + '" loading="lazy" decoding="async" width="720" height="440">'
+                        ? '<img src="' + escapePortfolio(project.thumbnail_url) + '" alt="Vista previa de ' + name + '" loading="eager" fetchpriority="high" decoding="async" width="720" height="440">'
                         : '<div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>';
                     const preview = project.thumbnail_url
                         ? '<div class="portfolio-preview-box">' + image + '</div>'
                         : image;
                     return '<article class="portfolio-card"><div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">' + escapePortfolio(parsedUrl.hostname) + '</span><span class="live-badge">En vivo</span></div>' + preview + '<div class="portfolio-content"><span class="portfolio-tag">' + (tag || 'Proyecto OrionStudio') + '</span><button class="btn-portfolio-view" data-project-url="' + escapePortfolio(safeUrl) + '" data-project-name="' + name + '">Ver Proyecto 👁️</button></div></article>';
                 }).join('');
+                grid.style.opacity = '1';
+                grid.setAttribute('aria-busy','false');
             } catch (error) {
-                console.warn('No se pudo sincronizar el portafolio; se muestran los proyectos de respaldo.', error);
+                grid.innerHTML = '<p class="portfolio-load-error">No se pudieron cargar los proyectos publicados. Intenta recargar la página.</p>';
+                grid.style.opacity = '1';
+                grid.setAttribute('aria-busy','false');
+                console.warn('No se pudo sincronizar el portafolio:', error);
             }
         }
         document.getElementById('portfolio-grid').addEventListener('click', event => {
