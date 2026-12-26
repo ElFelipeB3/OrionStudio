@@ -1036,7 +1036,26 @@
                 border-radius: 34px;
             }
         }
-    </style>
+    
+        /* Refinamiento visual y carga ligera */
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.012em; }
+        h1, h2, h3, .plan-name, .plan-cost { letter-spacing: -0.035em; }
+        .section-title h2 { letter-spacing: -0.055em; }
+        .portfolio-placeholder {
+            display:flex; align-items:center; justify-content:center;
+            background: radial-gradient(circle at 50% 35%, rgba(245,197,66,.22), transparent 54%), linear-gradient(145deg,#211b12,#0b0a0f 70%);
+        }
+        .portfolio-placeholder > span {
+            font:800 clamp(25px,4vw,42px) 'Syne',sans-serif;
+            letter-spacing:.1em; color:#fff4c7; text-shadow:0 0 32px rgba(245,197,66,.25);
+        }
+        .portfolio-placeholder > span span { color:var(--gold-main); }
+        .portfolio-preview-box img { display:block; }
+        @media (prefers-reduced-motion: reduce) {
+            *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+        }
+</style>
 </head>
 <body>
 
@@ -1157,7 +1176,7 @@
                 <div>
                     <div class="plan-name">Plan Básico</div>
                     <div class="plan-cost">
-                        <span class="price-val" data-cop="$150.000" data-usd="$38 USD">$150.000</span>
+                        <span class="price-val" data-cop="$150.000" data-usd="$45 USD">$150.000</span>
                         <span class="pay-period">/ Único pago</span>
                     </div>
                     <span class="domain-text">🌐 (tuempresa).orionstudio.fun</span>
@@ -1337,87 +1356,28 @@
         </div>
     </section>
 
-    <!-- PORTAFOLIO REDISEÑADO CON PREVIEW AUTOMÁTICA -->
+    <!-- PORTAFOLIO: los datos se sincronizan desde el panel /admin -->
     <section id="portafolio">
         <div class="section-title">
             <h2>Proyectos <span class="gold-glow-text">Recientes</span></h2>
-            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 6px;">Previsualización en tiempo real de sitios activos</p>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 6px;">Una selección de proyectos creados por OrionStudio</p>
         </div>
-
-        <div class="portfolio-grid">
-            
-            <!-- PROYECTO 1 -->
-            <div class="portfolio-card">
-                <div class="portfolio-browser-bar">
-                    <div class="browser-dots">
-                        <span class="browser-dot red"></span>
-                        <span class="browser-dot yellow"></span>
-                        <span class="browser-dot green"></span>
-                    </div>
-                    <span class="browser-url-pill">urbanbuilder.net</span>
-                    <span class="live-badge">En vivo</span>
-                </div>
-                <div class="portfolio-preview-box">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Furbanbuilder.net&screenshot=true&meta=false&embed=screenshot.url" 
-                         alt="Previsualización de urbanbuilder.net" 
-                         loading="lazy">
-                </div>
-                <div class="portfolio-content">
-                    <span class="portfolio-tag">Desarrollo Web & Gaming</span>
-                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://urbanbuilder.net', 'Desarrollo Web & Gaming')">
-                        Ver Proyecto 👁️
-                    </button>
-                </div>
-            </div>
-
-            <!-- PROYECTO 2 -->
-            <div class="portfolio-card">
-                <div class="portfolio-browser-bar">
-                    <div class="browser-dots">
-                        <span class="browser-dot red"></span>
-                        <span class="browser-dot yellow"></span>
-                        <span class="browser-dot green"></span>
-                    </div>
-                    <span class="browser-url-pill">elfelipeb3.orionstudio.fun</span>
-                    <span class="live-badge">En vivo</span>
-                </div>
-                <div class="portfolio-preview-box">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Felfelipeb3.orionstudio.fun&screenshot=true&meta=false&embed=screenshot.url" 
-                         alt="Previsualización de elfelipeb3.orionstudio.fun" 
-                         loading="lazy">
-                </div>
-                <div class="portfolio-content">
-                    <span class="portfolio-tag">Portafolio Profesional</span>
-                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://elfelipeb3.orionstudio.fun', 'Portafolio Profesional')">
-                        Ver Proyecto 👁️
-                    </button>
-                </div>
-            </div>
-
-            <!-- PROYECTO 3 -->
-            <div class="portfolio-card">
-                <div class="portfolio-browser-bar">
-                    <div class="browser-dots">
-                        <span class="browser-dot red"></span>
-                        <span class="browser-dot yellow"></span>
-                        <span class="browser-dot green"></span>
-                    </div>
-                    <span class="browser-url-pill">studioskproject.art</span>
-                    <span class="live-badge">En vivo</span>
-                </div>
-                <div class="portfolio-preview-box">
-                    <img src="https://api.microlink.io/?url=https%3A%2F%2Fwww.studioskproject.art%2F&screenshot=true&meta=false&embed=screenshot.url" 
-                         alt="Previsualización de studioskproject.art" 
-                         loading="lazy">
-                </div>
-                <div class="portfolio-content">
-                    <span class="portfolio-tag">Plataforma Web / Gaming</span>
-                    <button class="btn-portfolio-view" onclick="openPortfolioModal('https://www.studioskproject.art/', 'Plataforma Web / Gaming')">
-                        Ver Proyecto 👁️
-                    </button>
-                </div>
-            </div>
-
+        <div class="portfolio-grid" id="portfolio-grid" aria-live="polite">
+            <article class="portfolio-card">
+                <div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">urbanbuilder.net</span><span class="live-badge">En vivo</span></div>
+                <div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>
+                <div class="portfolio-content"><span class="portfolio-tag">Desarrollo Web & Gaming</span><button class="btn-portfolio-view" onclick="openPortfolioModal('https://urbanbuilder.net', 'Urban Builders')">Ver Proyecto 👁️</button></div>
+            </article>
+            <article class="portfolio-card">
+                <div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">elfelipeb3.orionstudio.fun</span><span class="live-badge">En vivo</span></div>
+                <div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>
+                <div class="portfolio-content"><span class="portfolio-tag">Portafolio Profesional</span><button class="btn-portfolio-view" onclick="openPortfolioModal('https://elfelipeb3.orionstudio.fun', 'Portafolio Profesional')">Ver Proyecto 👁️</button></div>
+            </article>
+            <article class="portfolio-card">
+                <div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">studioskproject.art</span><span class="live-badge">En vivo</span></div>
+                <div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>
+                <div class="portfolio-content"><span class="portfolio-tag">Plataforma Web / Gaming</span><button class="btn-portfolio-view" onclick="openPortfolioModal('https://www.studioskproject.art/', 'Studio SK Project')">Ver Proyecto 👁️</button></div>
+            </article>
         </div>
     </section>
 
@@ -1494,6 +1454,41 @@
             });
         }
 
+
+        // Proyectos: miniaturas almacenadas en Supabase Storage, sin capturas en cada visita.
+        function escapePortfolio(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+        async function loadPortfolio() {
+            const grid = document.getElementById('portfolio-grid');
+            try {
+                const response = await fetch('/api/projects', { headers: { 'Accept': 'application/json' } });
+                if (!response.ok) return; // La web conserva los proyectos de respaldo si Supabase aún no está configurado.
+                const data = await response.json();
+                if (!Array.isArray(data.projects)) return;
+                grid.innerHTML = data.projects.map(project => {
+                    const name = escapePortfolio(project.name);
+                    const url = escapePortfolio(project.url);
+                    const safeUrl = /^https?:\\/\\//i.test(project.url) ? project.url : '#';
+                    const tag = escapePortfolio(project.tag_name || '');
+                    const image = project.thumbnail_url
+                        ? '<img src="' + escapePortfolio(project.thumbnail_url) + '" alt="Vista previa de ' + name + '" loading="lazy" decoding="async" width="720" height="440">'
+                        : '<div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>';
+                    const preview = project.thumbnail_url
+                        ? '<div class="portfolio-preview-box">' + image + '</div>'
+                        : image;
+                    return '<article class="portfolio-card"><div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">' + escapePortfolio(new URL(safeUrl).hostname) + '</span><span class="live-badge">En vivo</span></div>' + preview + '<div class="portfolio-content"><span class="portfolio-tag">' + (tag || 'Proyecto OrionStudio') + '</span><button class="btn-portfolio-view" data-project-url="' + escapePortfolio(safeUrl) + '" data-project-name="' + name + '">Ver Proyecto 👁️</button></div></article>';
+                }).join('');
+            } catch (error) {
+                console.warn('No se pudo sincronizar el portafolio; se muestran los proyectos de respaldo.', error);
+            }
+        }
+        document.getElementById('portfolio-grid').addEventListener('click', event => {
+            const button = event.target.closest('[data-project-url]');
+            if (button) openPortfolioModal(button.dataset.projectUrl, button.dataset.projectName);
+        });
+        loadPortfolio();
+
         // MODAL INFORMATIVO
         function openModal(title, text) {
             document.getElementById('modal-title').innerText = title;
@@ -1519,7 +1514,7 @@
             document.getElementById('btn-external-link').href = url;
             
             const iframe = document.getElementById('portfolio-iframe');
-            iframe.src = url;
+            iframe.src = url;\n            iframe.setAttribute('title', 'Vista previa de ' + categoryTag);\n            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
 
             // Reiniciar a vista de PC al abrir
             const wrapper = document.getElementById('portfolio-frame-wrapper');
@@ -1528,14 +1523,14 @@
             document.querySelector('.device-btn:first-child').classList.add('active');
 
             document.getElementById('portfolio-modal').classList.add('active');
-            isPortfolioActive = true;
+            isPortfolioActive = true;\n            stopParticles();
         }
 
         function closePortfolioModal() {
             document.getElementById('portfolio-modal').classList.remove('active');
             const iframe = document.getElementById('portfolio-iframe');
             iframe.src = '';
-            isPortfolioActive = false;
+            isPortfolioActive = false;\n            startParticles();
         }
 
         function setDeviceView(mode, evt) {
@@ -1575,7 +1570,7 @@
             });
         }
 
-        function animateParticles() {
+        let particleFrame = 0;\n        function animateParticles() {
             if (!isPortfolioActive) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
