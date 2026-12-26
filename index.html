@@ -1470,7 +1470,7 @@
                     const name = escapePortfolio(project.name);
                     const url = escapePortfolio(project.url);
                     const safeUrl = /^https?:\\/\\//i.test(project.url) ? project.url : '#';
-                    const tag = escapePortfolio(project.tag_name || '');
+                    const tag = escapePortfolio(project.project_tags?.name || (Array.isArray(project.project_tags) ? project.project_tags[0]?.name : '') || '');
                     const image = project.thumbnail_url
                         ? '<img src="' + escapePortfolio(project.thumbnail_url) + '" alt="Vista previa de ' + name + '" loading="lazy" decoding="async" width="720" height="440">'
                         : '<div class="portfolio-preview-box portfolio-placeholder"><span>ORION<span>STUDIO</span></span></div>';
