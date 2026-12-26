@@ -1478,7 +1478,7 @@
                     const preview = project.thumbnail_url
                         ? '<div class="portfolio-preview-box">' + image + '</div>'
                         : image;
-                    return '<article class="portfolio-card"><div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">' + escapePortfolio(new URL(safeUrl).hostname) + '</span><span class="live-badge">En vivo</span></div>' + preview + '<div class="portfolio-content"><span class="portfolio-tag">' + (tag || 'Proyecto OrionStudio') + '</span><button class="btn-portfolio-view" data-project-url="' + escapePortfolio(safeUrl) + '" data-project-name="' + name + '">Ver Proyecto 👁️</button></div></article>';
+                    return '<article class="portfolio-card"><div class="portfolio-browser-bar"><div class="browser-dots"><span class="browser-dot red"></span><span class="browser-dot yellow"></span><span class="browser-dot green"></span></div><span class="browser-url-pill">' + escapePortfolio(parsedUrl.hostname) + '</span><span class="live-badge">En vivo</span></div>' + preview + '<div class="portfolio-content"><span class="portfolio-tag">' + (tag || 'Proyecto OrionStudio') + '</span><button class="btn-portfolio-view" data-project-url="' + escapePortfolio(safeUrl) + '" data-project-name="' + name + '">Ver Proyecto 👁️</button></div></article>';
                 }).join('');
             } catch (error) {
                 console.warn('No se pudo sincronizar el portafolio; se muestran los proyectos de respaldo.', error);
