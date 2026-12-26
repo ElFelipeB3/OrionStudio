@@ -1,2 +1,2 @@
-const {configured,configError,json,supabase,requireAdmin}=require("./_lib/admin");
+const {configured,configError,json,supabase,requireAdmin}=require("../lib/admin");
 module.exports=async(req,res)=>{try{if(!configured())return configError(res);if(!await requireAdmin(req,res))return;if(req.method!=="DELETE")return json(res,405,{error:"Método no permitido."});const id=String(req.query.id||"");if(!/^[0-9a-f-]{36}$/i.test(id))return json(res,400,{error:"Identificador de etiqueta no válido."});await supabase("/rest/v1/project_tags?id=eq."+encodeURIComponent(id),{method:"DELETE"});return json(res,200,{success:true});}catch(e){return json(res,e.status||500,{error:e.message||"No se pudo eliminar la etiqueta."});}};
