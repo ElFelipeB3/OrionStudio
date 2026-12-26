@@ -1469,7 +1469,8 @@
                 grid.innerHTML = data.projects.map(project => {
                     const name = escapePortfolio(project.name);
                     const url = escapePortfolio(project.url);
-                    const safeUrl = /^https?:\\/\\//i.test(project.url) ? project.url : '#';
+                    const parsedUrl = new URL(project.url);
+                    const safeUrl = ['http:', 'https:'].includes(parsedUrl.protocol) ? parsedUrl.toString() : '#';
                     const tag = escapePortfolio(project.project_tags?.name || (Array.isArray(project.project_tags) ? project.project_tags[0]?.name : '') || '');
                     const image = project.thumbnail_url
                         ? '<img src="' + escapePortfolio(project.thumbnail_url) + '" alt="Vista previa de ' + name + '" loading="lazy" decoding="async" width="720" height="440">'
@@ -1514,7 +1515,9 @@
             document.getElementById('btn-external-link').href = url;
             
             const iframe = document.getElementById('portfolio-iframe');
-            iframe.src = url;\n            iframe.setAttribute('title', 'Vista previa de ' + categoryTag);\n            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            iframe.src = url;
+            iframe.setAttribute('title', 'Vista previa de ' + categoryTag);
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
 
             // Reiniciar a vista de PC al abrir
             const wrapper = document.getElementById('portfolio-frame-wrapper');
@@ -1523,14 +1526,16 @@
             document.querySelector('.device-btn:first-child').classList.add('active');
 
             document.getElementById('portfolio-modal').classList.add('active');
-            isPortfolioActive = true;\n            stopParticles();
+            isPortfolioActive = true;
+            stopParticles();
         }
 
         function closePortfolioModal() {
             document.getElementById('portfolio-modal').classList.remove('active');
             const iframe = document.getElementById('portfolio-iframe');
             iframe.src = '';
-            isPortfolioActive = false;\n            startParticles();
+            isPortfolioActive = false;
+            startParticles();
         }
 
         function setDeviceView(mode, evt) {
