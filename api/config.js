@@ -1,0 +1,2 @@
+const {SUPABASE_URL,SUPABASE_ANON_KEY,configured,json}=require("./_lib/admin");
+module.exports=(req,res)=>{if(req.method!=="GET")return json(res,405,{error:"Método no permitido."});if(!configured())return json(res,200,{configured:false});return json(res,200,{configured:true,supabaseUrl:SUPABASE_URL,supabaseAnonKey:SUPABASE_ANON_KEY,automaticScreenshots:Boolean(process.env.SCREENSHOTONE_ACCESS_KEY)});};
