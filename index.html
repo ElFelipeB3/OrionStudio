@@ -1570,10 +1570,11 @@
             });
         }
 
-        let particleFrame = 0;\n        function animateParticles() {
-            if (!isPortfolioActive) {
+        let particleFrame = 0;
+        function animateParticles() {
+            particleFrame = 0;
+            if (!document.hidden && !isPortfolioActive) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-
                 particles.forEach(p => {
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -1581,19 +1582,21 @@
                     ctx.shadowBlur = 6;
                     ctx.shadowColor = '#f5c542';
                     ctx.fill();
-
                     p.y += p.speedY;
                     p.x += p.speedX;
-
-                    if (p.y < 0) {
-                        p.y = canvas.height;
-                        p.x = Math.random() * canvas.width;
-                    }
+                    if (p.y < 0) { p.y = canvas.height; p.x = Math.random() * canvas.width; }
                 });
+                particleFrame = requestAnimationFrame(animateParticles);
             }
-            requestAnimationFrame(animateParticles);
         }
-
+        function startParticles() {
+            if (!document.hidden && !isPortfolioActive && !particleFrame) particleFrame = requestAnimationFrame(animateParticles);
+        }
+        function stopParticles() {
+            if (particleFrame) cancelAnimationFrame(particleFrame);
+            particleFrame = 0;
+        }
+        document.addEventListener('visibilitychange', () => document.hidden ? stopParticles() : startParticles());
         animateParticles();
     </script>
 </body>
